@@ -35,3 +35,11 @@ class TestAnalyzer(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
     
+    def test_arabic_word_count(self):
+        result = analyze_text("مرحبا بالعالم هذا مشروعنا")
+        self.assertEqual(result["words"], 4)
+
+    def test_mixed_languages(self):
+        result = analyze_text("Hello مرحبا World عالم")
+        self.assertEqual(result["words"], 4)
+        
