@@ -18,7 +18,20 @@ class TestAnalyzer(unittest.TestCase):
         result = analyze_text("Hello. How are you?")
         self.assertEqual(result["sentences"], 2)
 
+    def test_paragraph_count(self):
+        result = analyze_text("First paragraph.\n\nSecond paragraph.")
+        self.assertEqual(result["paragraphs"], 2)
+
+    def test_empty_text(self):
+        result = analyze_text("")
+        self.assertEqual(result["words"], 0)
+        self.assertEqual(result["paragraphs"], 0)
+
+    def test_invalid_input(self):
+        with self.assertRaises(TypeError):
+            analyze_text(123)
+
 
 if __name__ == "__main__":
     unittest.main()
-  
+    
