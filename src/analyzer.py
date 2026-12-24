@@ -7,16 +7,23 @@ def analyze_text(text):
     if not isinstance(text, str):
         raise TypeError("Input must be a string")
 
-    words = re.findall(r"\b\w+\b", text.lower())
+    # Extract Arabic and English words
+    words = re.findall(
+        r"[\u0600-\u06FF\w]+",
+        text.lower()
+    )
 
+    # Count sentences
     sentences = re.split(r"[.!?؟]+", text)
     sentences = [s for s in sentences if s.strip()]
 
+    # Count paragraphs
     paragraphs = [
         p for p in re.split(r"\n\s*\n", text.strip())
         if p.strip()
     ]
 
+    # Count word frequency
     word_frequency = Counter(words)
 
     return {
