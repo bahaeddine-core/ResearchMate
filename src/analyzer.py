@@ -6,12 +6,10 @@ from collections import Counter
 def analyze_text(text):
     if not isinstance(text, str):
         raise TypeError("Input must be a string")
+
     # Extract Arabic and English words
     clean_text = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", text.lower())
     words = re.findall(r"\w+", clean_text)
-        r"[\u0600-\u06FF\w]+",
-        text.lower()
-    )
 
     # Count sentences
     sentences = re.split(r"[.!?؟]+", text)
@@ -33,4 +31,4 @@ def analyze_text(text):
         "paragraphs": len(paragraphs),
         "most_common_words": word_frequency.most_common(5)
     }
-    
+
