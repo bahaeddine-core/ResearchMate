@@ -6,7 +6,10 @@ from src.summarizer import summarize_text
 MESSAGES = {
     "en": {
         "title": "ResearchMate AI",
-        "menu": ["Analyze Text", "Summarize Text", "Exit"],
+        "menu": ["Analyze Text", "Summarize Text", "Read from File", "Exit"],
+        "file": "Enter the .txt file name: ",
+        "file_error": "Could not read the file.",
+        "file_action": "1. Analyze  2. Summarize: ",
         "choice": "Choose an option: ",
         "invalid": "Invalid choice. Try again.",
         "input": "Enter your text. Type END on a new line to finish:",
@@ -23,7 +26,10 @@ MESSAGES = {
     },
     "ar": {
         "title": "مساعد البحث الذكي",
-        "menu": ["تحليل النص", "تلخيص النص", "خروج"],
+        "menu": ["تحليل النص", "تلخيص النص", "قراءة من ملف", "خروج"],
+        "file": "أدخل اسم ملف ‎.txt: ",
+        "file_error": "تعذرت قراءة الملف.",
+        "file_action": "1. تحليل  2. تلخيص: ",
         "choice": "اختر عملية: ",
         "invalid": "اختيار غير صحيح.",
         "input": "أدخل النص. اكتب END في سطر جديد للإنهاء:",
@@ -56,6 +62,26 @@ def get_multiline_text(prompt):
     return "\n".join(lines)
 
 
+def show_analysis(text, messages):
+    print("\n---", messages["analysis"], "---")
+
+    for key, value in analyze_text(text).items():
+        if key == "most_common_words":
+            value = ", ".join(f"{word} ({count})" for word, count in value)
+
+        print(f"{messages['labels'][key]}: {value}")
+
+
+def show_summary(text, messages):
+    print("\n---", messages["summary"], "---")
+    print(summarize_text(text))
+
+
+def read_text_file(path):
+    with open(path, encoding="utf-8-sig") as file:
+        return file.read()
+
+
 def main():
     print("========================")
     print("     ResearchMate AI")
@@ -69,41 +95,38 @@ def main():
     messages = MESSAGES[language]
 
     while True:
-        print("\n1.", messages["menu"][0])
-        print("2.", messages["menu"][1])
-        print("3.", messages["menu"][2])
+        print()
+
+        for number, item in enumerate(messages["menu"], start=1):
+            print(f"{number}. {item}")
 
         choice = input(messages["choice"]).strip()
 
         if choice == "1":
-            text = get_multiline_text(messages["input"])
-
-            try:
-                result = analyze_text(text)
-                print("\n---", messages["analysis"], "---")
-
-                for key, value in result.items():
-                    if key == "most_common_words":
-                        value = ", ".join(
-                            f"{word} ({count})" for word, count in value
-                        )
-
-                    print(f"{messages['labels'][key]}: {value}")
-
-            except (TypeError, ValueError) as error:
-                print(error)
+            show_analysis(get_multiline_text(messages["input"]), messages)
 
         elif choice == "2":
-            text = get_multiline_text(messages["input"])
-
-            try:
-                print("\n---", messages["summary"], "---")
-                print(summarize_text(text))
-
-            except (TypeError, ValueError) as error:
-                print(error)
+            show_summary(get_multiline_text(messages["input"]), messages)
 
         elif choice == "3":
+            path = input(messages["file"]).strip()
+
+            try:
+                text = read_text_file(path)
+            except (OSError, UnicodeDecodeError):
+                print(messages["file_error"])
+                continue
+
+            action = input(messages["file_action"]).strip()
+
+            if action == "1":
+                show_analysis(text, messages)
+            elif action == "2":
+                show_summary(text, messages)
+            else:
+                print(messages["invalid"])
+
+        elif choice == "4":
             print(messages["goodbye"])
             break
 
@@ -112,5 +135,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
-
+    m
+    ain()
+    
