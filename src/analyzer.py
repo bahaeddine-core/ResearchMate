@@ -6,9 +6,9 @@ from collections import Counter
 def analyze_text(text):
     if not isinstance(text, str):
         raise TypeError("Input must be a string")
-
     # Extract Arabic and English words
-    words = re.findall(
+    clean_text = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", text.lower())
+    words = re.findall(r"\w+", clean_text)
         r"[\u0600-\u06FF\w]+",
         text.lower()
     )
