@@ -10,9 +10,12 @@ STOP_WORDS = {
     "هذه", "هو", "هي", "و", "ما", "مع"
 }
 
+
 def get_words(text):
     clean_text = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", text.lower())
-        words = get_words(text)
+    return re.findall(r"\w+", clean_text)
+
+
 def summarize_text(text, max_sentences=3):
     if not isinstance(text, str):
         raise TypeError("Input must be a string")
@@ -29,7 +32,7 @@ def summarize_text(text, max_sentences=3):
     sentences = re.split(r"(?<=[.!?؟])\s+", text.strip())
     sentences = [s.strip() for s in sentences if s.strip()]
 
-    words = re.findall(r"[\u0600-\u06FF]+|[a-zA-Z0-9]+", text.lower())
+    words = get_words(text)
 
     keywords = [
         word for word in words
@@ -39,12 +42,12 @@ def summarize_text(text, max_sentences=3):
     frequencies = Counter(keywords)
 
     def score_sentence(sentence):
-        sentence_words = re.findall(
-            r"[\u0600-\u06FF]+|[a-zA-Z0-9]+",
-            sentence.lower()
-        )
+        important = [w for w in get_words(sentence) if w in frequencies]
 
-        return sum(frequencies[word] for word in sentence_words)
+        if not important:
+            return 0
+
+        return sum(frequencies[w] for w in important) / len(important)
 
     ranked = sorted(
         enumerate(sentences),
@@ -57,4 +60,4 @@ def summarize_text(text, max_sentences=3):
     )
 
     return " ".join(sentence for _, sentence in selected)
-  
+
