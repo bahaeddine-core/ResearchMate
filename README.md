@@ -31,7 +31,7 @@ Python 3.10 or newer.
 
 Clone the repository:
 
-    git clone YOUR_REPOSITORY_URL
+    git clone https://github.com/bahaeddine-core/ResearchMate.git
 
 Enter the project directory:
 
