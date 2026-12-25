@@ -10,7 +10,9 @@ STOP_WORDS = {
     "هذه", "هو", "هي", "و", "ما", "مع"
 }
 
-
+def get_words(text):
+    clean_text = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", text.lower())
+    return re.findall(r"\w+", clean_text)
 def summarize_text(text, max_sentences=3):
     if not isinstance(text, str):
         raise TypeError("Input must be a string")
