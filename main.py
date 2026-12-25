@@ -12,7 +12,14 @@ MESSAGES = {
         "input": "Enter your text. Type END on a new line to finish:",
         "summary": "Summary",
         "analysis": "Analysis Results",
-        "goodbye": "Thank you for using ResearchMate!"
+        "goodbye": "Thank you for using ResearchMate!",
+        "labels": {
+            "characters": "Characters",
+            "words": "Words",
+            "sentences": "Sentences",
+            "paragraphs": "Paragraphs",
+            "most_common_words": "Most common words"
+        }
     },
     "ar": {
         "title": "مساعد البحث الذكي",
@@ -22,7 +29,14 @@ MESSAGES = {
         "input": "أدخل النص. اكتب END في سطر جديد للإنهاء:",
         "summary": "الملخص",
         "analysis": "نتائج التحليل",
-        "goodbye": "شكراً لاستخدام ResearchMate!"
+        "goodbye": "شكراً لاستخدام ResearchMate!",
+        "labels": {
+            "characters": "عدد الحروف",
+            "words": "عدد الكلمات",
+            "sentences": "عدد الجمل",
+            "paragraphs": "عدد الفقرات",
+            "most_common_words": "الكلمات الأكثر تكراراً"
+        }
     }
 }
 
@@ -69,7 +83,12 @@ def main():
                 print("\n---", messages["analysis"], "---")
 
                 for key, value in result.items():
-                    print(f"{key}: {value}")
+                    if key == "most_common_words":
+                        value = ", ".join(
+                            f"{word} ({count})" for word, count in value
+                        )
+
+                    print(f"{messages['labels'][key]}: {value}")
 
             except (TypeError, ValueError) as error:
                 print(error)
@@ -94,4 +113,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
+
